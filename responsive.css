@@ -1,0 +1,1040 @@
+
+/* ====================
+   Responsive
+==================== */
+
+@media (min-width: 922px) {
+  .text-blocks{
+    gap: 0px;
+  }
+
+}
+
+@media (max-width: 1700px) {
+
+.main-header {
+
+max-width: 90%;
+
+
+}
+
+
+}
+
+@media (max-width: 1440px) {
+
+  .clients img {
+    max-width: 20rem;
+}
+}
+
+@media (max-width: 1160px){
+    .rap-clint-socisail{
+        display: none;
+    }
+}
+
+@media (max-width: 991px) {
+  /* Off-canvas mobile nav: hidden off-screen on the right, slides in when .show is present */
+  .nav-links {
+    display: block; /* keep it block so width/height apply */
+    position: fixed;
+    top: 0;
+    right: -100%; /* hidden off-screen to the right */
+    width: 300px;
+    max-width: 85%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.95);
+    padding: 80px 20px 20px 20px; /* leave space at top for header */
+    z-index: 9999;
+    box-shadow: -8px 0 30px rgba(0,0,0,0.4);
+    transition: right 320ms cubic-bezier(.2,.8,.2,1);
+    overflow-y: auto;
+  }
+
+  .nav-links ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding-left: 8px;
+  }
+
+  /* when JS toggles .show the panel slides into view */
+  .nav-links.show {
+    right: 0;
+  }
+
+  /* close button inside mobile nav */
+  .nav-close-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: transparent;
+    color: #fff;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    display: none; /* shown only on mobile when needed */
+  }
+
+  .nav-links a {
+    display: block;
+    width: 100%;
+    padding: 10px 6px;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  /* when menu is open we'll add .open to hamburger to animate to X */
+  .hamburger.open span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .hamburger.open span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  .hamburger.open span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  /* overlay dims background when menu open */
+  .nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 260ms ease;
+    z-index: 9998;
+  }
+
+  .nav-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* small layout tweaks for hero content on mobile */
+  .hero-content {
+    text-align: center;
+    align-items: center;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .avatars {
+    justify-content: center;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+
+.rap-clint-socisail{
+display: none;
+}
+.clients img{
+  max-width: 20rem;
+}
+
+}
+
+@media (max-width: 480px){
+    .main-header {
+        width: 100%;
+    }
+    .iconns{
+        display: none;
+    }
+}  
+
+
+
+
+
+
+/* ============ Responsive About Section ============ */
+
+/* Default safety for about area to avoid horizontal overflow */
+.about-section {
+  overflow-x: hidden;
+}
+
+/* Desktop-ish (keep base layout but make typography fluid) */
+.about-text h2 {
+  font-size: clamp(28px, 2.6vw, 49px);
+}
+.about-text p {
+  font-size: clamp(15px, 1.1vw, 18px);
+  line-height: 1.5;
+}
+
+/* Make images fluid by default */
+.about-img,
+.about-img img,
+.img-wrapper img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Ensure feature cards appear relative on smaller viewports */
+
+
+/* ---------- Large laptop -> tablet (<= 1200px) ---------- */
+@media (max-width: 1200px) {
+  .about-section { padding: 6.5rem 1rem; }
+  .about-text { position: relative; top: 0; left: 0; padding: 1rem 0; }
+  .about-img { position: relative; left: auto; top: auto; }
+  .feature-cards { position: relative; margin-top: 2rem; left: auto; top: auto; right: auto; }
+}
+
+/* ---------- Mid-large screens: 1201px - 1750px ---------- */
+@media (min-width: 1201px) and (max-width: 1750px) {
+  /* increase side paddings while preventing absolute offsets from pushing content out */
+  .about-section {
+    padding: 7.5rem 3rem;
+    overflow-x: hidden;
+  }
+
+  /* remove absolute offsets used for very wide desktop so columns can sit naturally */
+  /* keep Bootstrap columns left/right at 50% so text and image stay side-by-side */
+  .about-section .row {
+    align-items: center;
+  }
+  .about-section .col-lg-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+  .about-text {
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    padding-right: 2rem;
+    text-align: left;
+  }
+
+  /* FORCE removal of any absolute offsets coming from base styles */
+  .about-text, .about-img, .img-wrapper, .feature-cards {
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+  }
+
+  /* constrain the internal container so wide offsets can't push content */
+  .about-section .container {
+    max-width: 1200px;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  /* scale heading comfortably in this range */
+  .about-text h2 {
+    font-size: clamp(30px, 2.2vw, 44px);
+  }
+
+  /* center the image block and cap its width so it doesn't push the layout */
+  .img-wrapper { display: flex; justify-content: center; }
+  .about-img { max-width: 480px; width: 100%; height: auto; left: auto; }
+
+  /* feature cards: keep them in flow, centered and capped to avoid overflow */
+  .feature-cards {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    right: auto !important;
+    margin: 2rem auto 0;
+    padding: 1rem;
+    max-width: 1100px;
+  }
+}
+
+/* ---------- Tablet (<= 992px) - stack columns and center content ---------- */
+@media (max-width: 992px) {
+  .about-section { padding: 4.5rem 1rem; }
+
+  /* Bootstrap columns will stack already; remove absolute offsets to prevent overlap */
+  .about-text { position: relative !important; top: 0 !important; left: 0 !important; padding: 1rem 0; text-align: center; }
+  .about-text h2 { font-size: clamp(22px, 4.4vw, 40px); }
+  .about-text p { font-size: clamp(14px, 2.2vw, 16px); }
+
+  /* Center the image and ensure it doesn't overflow */
+  .img-wrapper { display: flex; justify-content: center; }
+  .about-img { width: 90%; margin: 0 auto; transform: none; left: auto; }
+
+  /* Convert feature cards to normal flow so they stack under content */
+  .feature-cards {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    left: auto !important;
+    top: auto !important;
+    margin-top: 2rem !important;
+    padding: 1rem !important;
+    background: rgba(255,255,255,0.9) !important;
+    box-shadow: none !important;
+  }
+
+  .feature-cards .col-md-6, .feature-cards .col-lg-3 { flex: 0 0 45%; max-width: 45%; }
+}
+
+/* ---------- Mobile (<= 768px) - full-width stacking ---------- */
+@media (max-width: 768px) {
+  .about-section { padding: 3rem 1rem; }
+
+  .about-text { text-align: center; padding: 0.75rem 0; }
+  .about-text h2 { font-size: clamp(20px, 6.5vw, 32px); }
+  .about-text p { font-size: clamp(14px, 3.5vw, 15px); }
+
+  .about-img { width: 100%; margin: 0 auto; }
+
+  .feature-cards { padding: 0.75rem; display: flex; flex-direction: column; gap: 1rem; }
+  .feature-cards .col-md-6, .feature-cards .col-lg-3 { flex: 0 0 100%; max-width: 100%; text-align: center; }
+
+  .text-dark span { font-size: 18px; }
+  .fw-bold { font-size: 18px; }
+}
+
+/* ---------- Small phones (<= 576px) - tighten spacing and typography ---------- */
+@media (max-width: 576px) {
+  .about-section { padding: 2rem 0.75rem; }
+  .about-text h2 { font-size: clamp(18px, 8.5vw, 26px); line-height: 1.15; }
+  .about-text p { font-size: 14px; }
+  .feature-cards { padding: 0.5rem; }
+  .text-muted { font-size: 13px !important; line-height: 1.4 !important; }
+}
+
+
+
+
+
+
+/* Featur section */
+@media (max-width: 1024px) {
+  .card {
+    flex: 1 1 45%;
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+
+
+
+
+
+/* Precsion */
+
+
+/* Responsive */
+@media (max-width: 992px) {
+  .lens-grid {
+    flex-direction: column;
+  }
+
+  .main-heading {
+    font-size: 2rem;
+  }
+
+  .cta-button {
+    font-size: 16px;
+    padding: 10px 20px;
+  }
+  .lens-content {
+    flex: 1 1 306px;
+    
+}
+}
+
+@media (max-width: 576px) {
+  .tag-box {
+    max-width: 160px;
+    padding: 15px;
+  }
+
+  .tag-box h3 {
+    font-size: 20px;
+  }
+
+  .main-heading {
+    font-size: 1.6rem;
+  }
+
+  .lens-content {
+    padding-top: 20px;
+  }
+}
+@media (max-width: 425px) {
+
+  .lens-image-box {
+   
+    flex: 1 1 363px;
+   
+}
+}
+
+
+
+
+
+
+/* Custome lense section */
+
+
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .custom-lens-grid {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .main-heading {
+    font-size: 2rem;
+  }
+
+  .cta-button {
+    font-size: 16px;
+    padding: 10px 20px;
+  }
+
+  .description {
+    max-width: 100%;
+    margin: 0 auto 30px;
+  }
+
+  .highlighted {
+    display: inline-block;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .main-heading {
+    font-size: 1.6rem;
+  }
+
+  .custom-content {
+    padding-top: 20px;
+  }
+
+  .cta-button {
+    font-size: 14px;
+    padding: 10px 18px;
+  }
+
+  .corner-shape {
+    width: 60px;
+    height: 60px;
+    top: -15px;
+    right: -15px;
+  }
+}
+
+
+
+
+
+
+
+/* Accuracy-section */
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .main-heading3 {
+    font-size: 2rem;
+  }
+
+  .stat-box {
+    width: 180px;
+    padding: 16px;
+  }
+
+  .stat-box h3 {
+    font-size: 20px;
+  }
+
+  .stat-box h3 span {
+    font-size: 24px;
+  }
+
+  .stat-box.left {
+    left: 5%;
+    top: 10px;
+  }
+
+  .stat-box.right {
+    right: 5%;
+    top: 10px;
+  }
+
+  .description3 {
+    font-size: 15px;
+  }
+
+  .text-block{
+
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 576px) {
+  .main-heading3 {
+    font-size: 1.6rem;
+  }
+
+  .stat-box {
+    position: relative;
+    margin: 20px auto;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .image-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .accuracy-image {
+    border-radius: 12px;
+  }
+  .text-block{
+
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 300px) {
+
+  .highlight3 {
+
+    font-size: 2rem;
+    padding: 1px 3px;
+  }
+}
+
+
+
+
+
+
+
+
+/* Discover-section */
+
+/* Responsive Scaling (keeps design identical at all breakpoints) */
+
+@media (max-width: 992px) {
+.custom-content {
+    flex: 1 1 301px;
+   
+  }
+  .discover {
+
+    margin: 0px;
+  }
+
+}
+@media (max-width: 768px) {
+
+  
+  .discover-content h1 {
+    font-size: 2rem;
+  }
+
+  .tilted-button {
+    font-size: 1.2rem;
+    padding: 0.4rem 1.2rem;
+  }
+
+  .discover-content p {
+    font-size: 0.95rem;
+  }
+
+  .cta-button {
+    font-size: 0.95rem;
+    padding: 0.9rem 1.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .discover-content h1 {
+    font-size: 1.6rem;
+  }
+
+  .tilted-button {
+    font-size: 1rem;
+    padding: 0.3rem 1rem;
+  }
+
+  .discover-content p {
+    font-size: 0.9rem;
+  }
+
+  .cta-button {
+    font-size: 0.9rem;
+    padding: 0.8rem 1.6rem;
+  }
+}
+
+    @media (max-width: 500px) {
+ .custom-image-box {
+    position: relative;
+    flex: 1 1 329px;
+    min-width: 300px;
+}
+}
+
+
+
+
+
+
+        /* testimonial section */
+
+
+        @media (max-width: 1024px) {
+      .testimonial-card {
+        min-width: 80%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .testimonial-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .testimonial-left-image img {
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+      }
+
+      .carousel-wrapper {
+        padding-left: 0;
+        margin-top: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .testimonial-right-content h2 {
+        font-size: 2rem;
+      }
+
+      .testimonial-card {
+        padding: 1rem;
+      }
+    }
+
+    /* Testimonial section - responsive overrides to prevent overflow and keep desktop layout */
+    @media (max-width: 1200px) {
+      .testimonial-container {
+        gap: 3rem;
+        align-items: flex-start;
+      }
+
+      .testimonial-left-image img {
+        max-width: 520px;
+        width: 100%;
+        height: auto;
+      }
+
+      .testimonial-right-content h2 {
+        font-size: clamp(28px, 3.5vw, 44px);
+      }
+
+      /* Remove absolute offset for carousel on medium screens so it flows below content */
+      .carousel-wrapper {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        margin-top: 1.25rem;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .dots {
+        position: static !important;
+        right: auto !important;
+        top: auto !important;
+        margin-top: 1rem;
+        justify-content: center;
+      }
+
+      .testimonial-card {
+        max-width: 460px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .testimonial-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1.5rem;
+      }
+
+      .testimonial-left-image img {
+        width: 100%;
+        max-width: 600px;
+        height: auto;
+      }
+
+      .testimonial-right-content {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 12px;
+      }
+
+      .testimonial-right-content h2 {
+        font-size: clamp(20px, 6vw, 34px);
+      }
+
+      .carousel-wrapper {
+        margin-top: 1rem;
+        width: 100%;
+      }
+
+      .carousel-track { gap: 1rem; }
+
+      .testimonial-card {
+        max-width: 100%;
+        width: 100%;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .lens-icon {
+        position: absolute;
+        bottom: 1rem;
+        right: 1rem;
+        max-width: 90px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .testimonial-right-content h2 { font-size: 20px; }
+      .testimonial-card { padding: 14px; }
+      .profile img { width: 48px; height: 48px; }
+      .message { font-size: 16px; }
+      .dots { margin-top: 10px; }
+      .lens-icon { display: none; }
+    }
+
+
+
+
+
+
+
+    
+    /* Hect section */
+
+     /* Responsive */
+    
+@media (max-width: 1024px) {
+  .hect-card {
+    flex: 1 1 45%;
+    max-width: 45%;
+  }
+}
+
+@media (max-width: 640px) {
+  .hect-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+  .explore h2{
+    font-size: 2rem;
+  }
+  .stay{
+      color: #27697B;
+      font-size: 2rem;
+
+    }
+}
+
+/* Hect section - stronger responsive rules to avoid overflow */
+@media (max-width: 1200px) {
+  .feature-section .explore { max-width: 100%; padding: 0 20px; }
+  .explore h2 { font-size: clamp(28px, 3.8vw, 48px); line-height: 1.15; }
+  .card-container { gap: 1.25rem; }
+  .hect-card { flex: 1 1 45%; max-width: 48%; }
+  .hect-card img { max-width: 100%; height: auto; }
+}
+
+@media (max-width: 992px) {
+  .feature-section .explore { padding: 0 16px; }
+  .explore h2 { font-size: clamp(22px, 4.2vw, 36px); }
+  .hect-card { flex: 1 1 100%; max-width: 100%; }
+  .hect-card-content { max-width: 100%; padding: 12px; }
+}
+
+@media (max-width: 480px) {
+  .explore h2 { font-size: 1.6rem; }
+  .hect-card img { border-radius: 12px; }
+  .hect-card-content p, .hect-card-content h2 { font-size: 14px; }
+  .card-container { padding: 0 8px; gap: 12px; }
+}
+
+
+
+
+
+
+
+    /* Faq section */
+
+/* Responsive Breakpoints */
+@media (min-width: 768px) {
+  .faq-container {
+    flex-direction: row;
+  }
+
+  .faq-image {
+    flex: 1;
+    max-width: 50%;
+  }
+
+  .faq-content {
+    flex: 1;
+    max-width: 50%;
+    padding: 3rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .faq-title {
+    font-size: 2rem;
+  }
+
+  .faq-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .faq-content {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .faq-title {
+    font-size: 1.75rem;
+  }
+
+  .faq-subtitle {
+    font-size: 0.9rem;
+  }
+}
+
+
+
+
+
+/* map section */
+@media (max-width: 768px) {
+      .form-group {
+        flex-direction: column;
+      }
+
+      .form-wrapper h2 {
+        font-size: 2.75rem;
+      }
+    }
+    @media (max-width: 768px) {
+
+      .form-wrapper h2 {
+        font-size: 1.75rem;
+      }
+    }
+
+
+
+
+
+    /* 🔹 Default desktop view (1920px and above) remains same */
+
+/* 💻 Large screens (max-width: 1650px) */
+@media (max-width: 1650px) {
+  .footer-container {
+    max-width: 90%;
+    padding: 0 40px;
+    gap: 40px;
+  }
+
+  .footer-column h4 {
+    font-size: 30px;
+  }
+
+  .footer-column p,
+  .footer-column a {
+    font-size: 17px;
+  }
+}
+
+/* 💻 Laptops & medium desktops (max-width: 1400px) */
+@media (max-width: 1400px) {
+  .footer-container {
+    max-width: 92%;
+    padding: 0 35px;
+    gap: 35px;
+  }
+
+  .footer-column {
+    flex: 1 1 28%;
+  }
+
+  .footer-column h4 {
+    font-size: 28px;
+  }
+
+  .footer-column p,
+  .footer-column a {
+    font-size: 16px;
+  }
+}
+
+/* 💻 Tablets landscape / small laptops (max-width: 1200px) */
+@media (max-width: 1200px) {
+  .footer-container {
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 30px;
+    padding: 0 25px;
+  }
+
+  .footer-column {
+    flex: 1 1 45%;
+    min-width: 300px;
+    text-align: center;
+  }
+
+  .footer-logo img {
+    max-width: 350px;
+  }
+}
+
+/* 📱 Tablets portrait (max-width: 992px) */
+@media (max-width: 992px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 40px;
+    padding: 0 20px;
+  }
+
+  .footer-column {
+    width: 100%;
+    max-width: 450px;
+  }
+
+  .footer-input {
+    justify-content: center;
+  }
+
+  .footer-icons {
+    justify-content: center;
+  }
+
+  .footer-logo img {
+    max-width: 300px;
+  }
+}
+
+/* 📱 Mobile landscape (max-width: 768px) */
+@media (max-width: 768px) {
+  .footer {
+    padding-top: 60px;
+  }
+
+  .footer-container {
+    padding: 0 15px;
+    gap: 30px;
+  }
+
+  .footer-column h4 {
+    font-size: 26px;
+  }
+
+  .footer-column p,
+  .footer-column a {
+    font-size: 15px;
+  }
+
+  .footer-logo img {
+    max-width: 220px;
+  }
+
+  .footer-input {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .footer-input input {
+    text-align: center;
+  }
+}
+
+/* 📱 Small mobiles (max-width: 480px) */
+@media (max-width: 480px) {
+  .footer {
+    padding-top: 40px;
+  }
+
+  .footer-container {
+    padding: 0 10px;
+    gap: 25px;
+  }
+
+  .footer-column h4 {
+    font-size: 22px;
+  }
+
+  .footer-column p,
+  .footer-column a {
+    font-size: 14px;
+  }
+
+  .footer-icons {
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .footer-logo img {
+    max-width: 180px;
+  }
+
+  .footer-bottom {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
